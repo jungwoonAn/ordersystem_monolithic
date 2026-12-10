@@ -43,7 +43,7 @@ public class JwtTokenProvider {
         String token = Jwts.builder()
                 .setClaims(claims)
                 .setIssuedAt(now)
-                .setExpiration(new Date(now.getTime()+expiration*60*1000L)) //30분세팅
+                .setExpiration(new Date(now.getTime()+expiration*60*1000L)) //1000분세팅
                 .signWith(ENCRYPT_SECRET_KEY)
                 .compact();
         return token;
@@ -57,12 +57,10 @@ public class JwtTokenProvider {
         String token = Jwts.builder()
                 .setClaims(claims)
                 .setIssuedAt(now)
-                .setExpiration(new Date(now.getTime()+expirationRt*60*1000L)) //30분세팅
+                .setExpiration(new Date(now.getTime()+expirationRt*60*1000L)) //288000분세팅
                 .signWith(ENCRYPT_RT_SECRET_KEY)
                 .compact();
         return token;
     }
-
-
 
 }
